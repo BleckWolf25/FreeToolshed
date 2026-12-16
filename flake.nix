@@ -29,10 +29,11 @@
     { nixpkgs, ... }:
     let
       # ---------- LET BINDINGS
+      # x86_64-darwin is intentionally absent: the pinned nixpkgs (26.11)
+      # dropped that platform.
       systems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
       forAllSystems =
@@ -53,10 +54,11 @@
             git
           ];
 
-          shellHook = ''
-            echo "FreeToolshed dev shell — node $(node --version), pnpm $(pnpm --version)"
-            echo "Run 'pnpm install --frozen-lockfile' first; e2e browsers via 'pnpm exec playwright install'."
-          '';
+          # E2E TESTING
+          # Browsers come from Nix, not `playwright install`: downloaded
+          # binaries cannot resolve system libraries on NixOS. The driver
+          # version must match the @playwright/test pin in package.json.
+          env.PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
         };
       });
 
@@ -80,7 +82,7 @@
               ;
             pnpm = pkgs.pnpm_10;
             fetcherVersion = 5;
-            hash = "sha256-KNijr4qmTFunYaiwddQiUQnIlimnJY4ZtZNymHgPSE8=";
+            hash = "sha256-S3ZNVSlHUZYaS3F0XFTexxaAU3hVwieU8de2XG4eY9c=";
           };
 
           nativeBuildInputs = with pkgs; [
