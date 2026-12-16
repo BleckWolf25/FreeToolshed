@@ -34,6 +34,29 @@ FreeToolshed is a Vue 3 & Vite application providing fast, accessible, and offli
 
 4. Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
 
+### NixOS / Nix
+
+The repository ships a flake that pins the exact toolchain, so NixOS users
+get the same environment without touching their system configuration.
+Flakes must be enabled once: on NixOS set
+`nix.settings.experimental-features = [ "nix-command" "flakes" ];`, or
+globally via `mkdir -p ~/.config/nix && echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf`.
+
+```bash
+nix develop        # pinned node + pnpm dev shell (pairs with `direnv allow`)
+nix build          # builds the production site into ./result/share/freetoolshed
+nix fmt            # formats the Nix files with nixfmt
+```
+
+The first `nix develop` may take a few minutes to realise the toolchain.
+E2E browsers are provided by Nix (`pkgs.playwright-driver.browsers`, wired
+through `PLAYWRIGHT_BROWSERS_PATH` in the dev shell) — do not run
+`playwright install` on NixOS; downloaded binaries cannot resolve system
+libraries there. The `@playwright/test` pin in package.json matches the
+driver version of the pinned nixpkgs, so `pnpm test:e2e` works inside the
+shell out of the box. `flake.lock` pins nixpkgs — update it deliberately
+with `nix flake update` and commit the result.
+
 ## 📝 Available Scripts
 
 - `pnpm dev` - Start the Vite development server

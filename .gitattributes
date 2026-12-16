@@ -42,3 +42,8 @@ package-lock.json binary
 dist/ linguist-generated
 coverage/ linguist-generated
 node_modules/ linguist-generated
+
+# Nix files must stay LF: Nix string literals in build phases break on CRLF
+*.nix text eol=lf
+.envrc text eol=lf
+flake.lock -text

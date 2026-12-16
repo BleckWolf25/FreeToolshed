@@ -192,6 +192,12 @@ test-results
 
 .env*
 .flaskenv*
+!.envrc
 !.env.project
 !.env.vault
 dist/
+
+# Nix
+direnv/
+.direnv/
+/result

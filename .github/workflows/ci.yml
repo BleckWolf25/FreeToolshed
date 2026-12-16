@@ -36,3 +36,21 @@ jobs:
 
       - name: Run validation & build
         run: pnpm validate
+
+  nix-flake:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the flake
+        run: nix flake check --all-systems
+
+      - name: Build the site
+        run: nix build
