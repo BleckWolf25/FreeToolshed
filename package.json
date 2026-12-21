@@ -76,6 +76,6 @@
     "typescript-corsa": "npm:typescript@7.0.2",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
